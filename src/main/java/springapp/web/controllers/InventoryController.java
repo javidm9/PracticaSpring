@@ -1,0 +1,40 @@
+package springapp.web.controllers;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+import springapp.business.services.ProductManager;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
+//1.7. Crear el Controlador
+
+@Controller
+public class InventoryController {
+
+    protected final Log logger = LogFactory.getLog(getClass());
+
+    @Autowired
+    private ProductManager productManager;
+
+    @RequestMapping(value = "/hello.htm")
+    public ModelAndView handleRequest() {
+//        logger.info("Returning hello view");
+//        return new ModelAndView("hello.jsp");
+//        2.2. Mejorar el controlador
+        String now = (new Date()).toString();
+        logger.info("Returning hello view with " + now);
+//        2.3. Separar la vista del controlador
+        //        return new ModelAndView("WEB-INF/views/hello.jsp", "now", now);
+        Map<String, Object> myModel = new HashMap<String, Object>();
+        myModel.put("now", now);
+        myModel.put("products", this.productManager.getProducts());
+
+        return new ModelAndView("hello", "model", myModel);
+    }
+}
