@@ -1,6 +1,8 @@
 package springapp.web.controllers;
 
-//1.8. Escribir un test para el Controlador
+import static org.junit.Assert.*;
+
+import java.util.Map;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -9,12 +11,10 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.web.servlet.ModelAndView;
+
 import springapp.business.SpringappBusinessConfig;
 import springapp.web.SpringappWebConfig;
-
-import java.util.Map;
-
-import static org.junit.Assert.*;
+import springapp.web.controllers.InventoryController;
 
 @RunWith(SpringRunner.class)
 @ContextConfiguration(classes = {SpringappBusinessConfig.class, SpringappWebConfig.class})
@@ -27,12 +27,7 @@ public class InventoryControllerTests {
     @Test
     public void testHandleRequestView() {
         ModelAndView modelAndView = controller.handleRequest();
-//        2.3. Separar la vista del controlador
-
         assertEquals("hello", modelAndView.getViewName());
-
-//        2.2. Mejorar el controlador
-        assertEquals("WEB-INF/views/hello.jsp", modelAndView.getViewName());
         assertNotNull(modelAndView.getModel());
         @SuppressWarnings("unchecked")
         Map<String, Object> modelMap = (Map<String, Object>) modelAndView.getModel().get("model");

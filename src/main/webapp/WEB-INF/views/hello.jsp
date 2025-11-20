@@ -11,7 +11,7 @@
 
 <%--2.1. Configurar JSTL y añadir un archivo de cabecera JSP--%>
 
-<%@ include file="/WEB-INF/views/include.jsp" %>
+<%@ include file="/WEB-INF/views/include.jsp"%>
 
 <html>
 <head><title><fmt:message key="title"/></title></head>
